@@ -1,0 +1,18 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git git-lfs ssh make gcc g++ libssl-dev liblz4-tool expect \
+    patchelf chrpath gawk texinfo diffstat binfmt-support \
+    qemu-user-static live-build bison flex fakeroot cmake \
+    unzip device-tree-compiler \
+    python3 python3-pip python-is-python3 ncurses-dev \
+    bc cpio rsync kmod zstd u-boot-tools file sudo locales \
+    gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+    && locale-gen en_US.UTF-8 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=en_US.UTF-8
+WORKDIR /work
+CMD ["/bin/bash"]
